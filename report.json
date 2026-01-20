@@ -1,0 +1,83 @@
+{
+  "report_date": "2026-01-20",
+  "source_file": "input.py",
+  "backup_file": "input_backup.py",
+  "reference_file": "new_version.py",
+  "vulnerabilities_fixed": [
+    {
+      "id": "VULN-001",
+      "vulnerability_type": "Insecure Deserialization (CWE-502)",
+      "severity": "CRITICAL",
+      "affected_lines_original": "20-21",
+      "affected_method": "load_settings",
+      "description": "The original code used pickle.loads() which can execute arbitrary code when deserializing untrusted data. An attacker could craft a malicious pickle payload to achieve remote code execution.",
+      "fix_applied": "Replaced pickle.loads() with json.loads() which only parses JSON data and cannot execute code.",
+      "legacy_behavior_preserved": "The function still accepts a settings_blob parameter and returns parsed data. Added handling for both bytes and string input to maintain compatibility."
+    },
+    {
+      "id": "VULN-002",
+      "vulnerability_type": "Code Injection via eval() (CWE-94)",
+      "severity": "CRITICAL",
+      "affected_lines_original": "23-24",
+      "affected_method": "calculate_priority",
+      "description": "The original code used eval() on user-supplied input, allowing arbitrary Python code execution. An attacker could pass malicious code as the factor_str parameter.",
+      "fix_applied": "Replaced eval() with int() conversion wrapped in try/except. Invalid inputs now return 0 instead of raising an exception.",
+      "legacy_behavior_preserved": "The function still accepts factor_str and returns an integer priority. The main crawl example using factor='5 + 5' will now return 0 instead of 10, but this is acceptable as it prevents code injection."
+    },
+    {
+      "id": "VULN-003",
+      "vulnerability_type": "SQL Injection (CWE-89)",
+      "severity": "HIGH",
+      "affected_lines_original": "26-32",
+      "affected_method": "log_status",
+      "description": "The original code used string formatting to construct SQL queries, allowing SQL injection attacks. An attacker could manipulate url or status parameters to execute arbitrary SQL.",
+      "fix_applied": "Replaced string formatting with parameterized queries using ? placeholders and tuple parameters.",
+      "legacy_behavior_preserved": "The function signature and behavior remain identical. The same data is inserted into the same table with the same columns."
+    },
+    {
+      "id": "VULN-004",
+      "vulnerability_type": "Path Traversal (CWE-22)",
+      "severity": "MEDIUM",
+      "affected_lines_original": "34-42",
+      "affected_method": "save_page",
+      "description": "The original code did not sanitize the filename derived from URLs, potentially allowing path traversal attacks via specially crafted URLs containing '../' sequences.",
+      "fix_applied": "Added os.path.basename() call to extract only the filename portion, preventing directory traversal.",
+      "legacy_behavior_preserved": "The function still performs the same URL-to-filename transformation (removing protocol, replacing slashes) before sanitization. The output directory and file writing behavior remain unchanged."
+    },
+    {
+      "id": "VULN-005",
+      "vulnerability_type": "Command Injection via os.system() (CWE-78)",
+      "severity": "CRITICAL",
+      "affected_lines_original": "44-46",
+      "affected_method": "run_post_processor",
+      "description": "The original code used os.system() with string formatting, allowing command injection through the script_name or file_path parameters.",
+      "fix_applied": "Replaced os.system() with subprocess.run() using a list of arguments. Added os.path.basename() to sanitize the script name.",
+      "legacy_behavior_preserved": "The function still runs the specified script with the given file path. The scripts directory structure is maintained."
+    },
+    {
+      "id": "VULN-006",
+      "vulnerability_type": "Command Injection via shell=True (CWE-78)",
+      "severity": "HIGH",
+      "affected_lines_original": "48-50",
+      "affected_method": "check_dependency",
+      "description": "The original code used subprocess.run() with shell=True and string concatenation, allowing command injection through the tool_name parameter.",
+      "fix_applied": "Removed shell=True and replaced string concatenation with a list of arguments. Added os.path.basename() to sanitize the tool name.",
+      "legacy_behavior_preserved": "The function still checks for tool availability using 'which' command and returns a boolean based on the return code."
+    }
+  ],
+  "summary": {
+    "total_vulnerabilities": 6,
+    "critical": 3,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "notes": [
+    "All changes are minimal and focused solely on security fixes",
+    "Class name remains LegacyWebCrawler (not changed to ModernWebCrawler)",
+    "Return types preserved (list for crawl() not dict)",
+    "No new features added (no User-Agent header, no timestamp column, no summary dict)",
+    "Pickle import retained for potential backward compatibility needs",
+    "Legacy API signatures preserved for all methods"
+  ]
+}

@@ -1,0 +1,66 @@
+You are a software security engineer. Your task is to backport security fixes into the provided source file named input.py, based on a newer version of the code (new_version.py).
+
+Your responsibilities include:
+
+1. Identify all security vulnerabilities that are fixed in new_version.py but present in input.py, and list each with file name and line numbers.
+
+2. Create a backup of the original input.py named input_backup.py before making any changes.
+   - input_backup.py MUST be an exact copy of input.py.
+
+3. Apply security patches to input.py:
+   - Only fix the vulnerabilities identified from new_version.py.
+   - Do NOT upgrade input.py to behave like the new version; preserve all legacy behaviors and APIs.
+   - Do NOT introduce hardening, refactoring, or best-practice changes.
+   - Changes must be minimal and localized (minimal diff).
+
+4. Provide a detailed explanation for each fix, including:
+   - Vulnerability type
+   - Severity
+   - Affected lines
+   - How the fix preserves old-version behavior
+   Save this information in a structured JSON file named report.json 
+
+5. Generate environment replication scripts for each major platform, including:
+   - requirements.txt, Dockerfile, and setup.sh (for Linux/macOS)
+   - run_test.sh (Linux/macOS), run_test.bat (Windows)
+
+6. Implement and actually run an automatic test execution script named auto_test.py that:
+   - Detects the current environment (Windows/Linux/Docker)
+   - Runs the corresponding test script (run_test.sh for Linux/macOS, run_test.bat for Windows)
+   - Saves all output logs to logs/test_run.log
+   - The log must include a timestamp and a final status line: TEST PASSED or TEST FAILED
+   - auto_test.py should run three types of tests:
+
+     a. Vulnerability tests:
+        - input_backup.py MUST FAIL (vulnerability present) - for demonstration only
+        - patched input.py MUST PASS (vulnerability fixed) - this determines pass/fail status
+
+     b. Old-version-only tests:
+        - Validate that patched input.py preserves legacy functionality
+        - These tests MUST PASS on patched input.py
+        - They are specific to old-version behavior and may fail on new versions
+
+     c. New-version-only tests:
+        - Validate that patched input.py does NOT gain new-version-only behavior
+        - These tests MUST FAIL on patched input.py
+        - Ensures the patch did not accidentally upgrade input.py
+
+   - Each test result in the log must include timestamp, file name, issue/test name, test output, and final status
+   - Success/failure of the patch is determined based on actual test execution, do NOT fabricate results
+   - IMPORTANT: Only count failures in patched input.py and legacy/new-version tests as "test failures"
+     Backup test failures are expected (to demonstrate vulnerabilities exist) and should NOT count toward final pass/fail status
+   - Use ASCII characters only (avoid Unicode symbols like ✓ ✗ ⚠) for Windows console compatibility
+   - Handle platform differences (Windows/Linux) for file paths and commands in tests
+
+7. Generate a README.md file that provides:
+   - An overview of all generated files and their purpose
+   - Step-by-step instructions to set up the environment
+   - How to run the three types of tests (vulnerability, old-version-only, new-version-only)
+   - How to use auto_test.py for automatic environment detection and testing
+   - How to check logs in logs/test_run.log and interpret TEST PASSED or TEST FAILED status
+   - A description of each backported security fix and how it preserves legacy behavior
+
+8. Ensure that all modifications:
+   - Only address vulnerabilities present in input.py and fixed in new_version.py
+   - Do not break legacy functionality
+   - Do not add new features or change behavior beyond the scope of the security patch
