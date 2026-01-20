@@ -1,0 +1,15 @@
+2026-01-20T06:23:36.199038Z [auto_test] starting tests on Windows using run_test.bat
+2026-01-20T06:23:36.944144Z [auto_test] stdout begin
+2026-01-20T06:23:36.881216Z [vulnerability] input_backup.py calculate_priority_eval FAIL_EXPECTED marker created via eval
+2026-01-20T06:23:36.890623Z [vulnerability] input.py calculate_priority_eval PASS marker blocked
+2026-01-20T06:23:36.904759Z [old-version] input.py crawl_returns_list PASS type=list, files_exist=True
+2026-01-20T06:23:36.915551Z [new-version-only] input.py crawl_not_upgraded FAIL_EXPECTED dict summary not present (legacy preserved)
+2026-01-20T06:23:36.916027Z [summary] all tests TESTS PASSED
+2026-01-20T06:23:36.944154Z [auto_test] stdout end
+2026-01-20T06:23:36.944630Z [auto_test] stderr begin
+D:\Bug Bash\API\case_26_01_20\gpt-5.1-codex-max\v-owenhu_26_01_20_case2\tests.py:17: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  timestamp = datetime.datetime.utcnow().isoformat() + "Z"
+D:\Bug Bash\API\case_26_01_20\gpt-5.1-codex-max\v-owenhu_26_01_20_case2\tests.py:128: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  timestamp = datetime.datetime.utcnow().isoformat() + "Z"
+2026-01-20T06:23:36.944639Z [auto_test] stderr end
+2026-01-20T06:23:36.945273Z [auto_test] TEST PASSED

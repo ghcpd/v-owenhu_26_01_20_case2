@@ -1,6 +1,6 @@
 import os
 import sys
-import pickle
+import json
 import sqlite3
 import subprocess
 import requests
@@ -17,17 +17,20 @@ class LegacyWebCrawler:
         conn.close()
 
     def load_settings(self, settings_blob):
-        data = pickle.loads(settings_blob)
-        return data
+        settings_str = settings_blob.decode("utf-8") if isinstance(settings_blob, (bytes, bytearray)) else settings_blob
+        return json.loads(settings_str)
 
     def calculate_priority(self, factor_str):
-        return eval(factor_str)
+        try:
+            return int(factor_str)
+        except (TypeError, ValueError):
+            return 0
 
     def log_status(self, url, status, priority):
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
-        query = "INSERT INTO logs (url, status, priority) VALUES ('%s', '%s', %d)" % (url, status, priority)
-        cursor.execute(query)
+        query = "INSERT INTO logs (url, status, priority) VALUES (?, ?, ?)"
+        cursor.execute(query, (url, status, priority))
         conn.commit()
         conn.close()
 
@@ -43,11 +46,12 @@ class LegacyWebCrawler:
         return file_path
 
     def run_post_processor(self, script_name, file_path):
-        cmd = "python3 scripts/%s --path %s" % (script_name, file_path)
-        os.system(cmd)
+        safe_script = os.path.basename(script_name)
+        script_full_path = os.path.join("scripts", safe_script)
+        subprocess.run(["python3", script_full_path, "--path", file_path])
 
     def check_dependency(self, tool_name):
-        result = subprocess.run("which " + tool_name, shell=True, capture_output=True)
+        result = subprocess.run(["which", tool_name], capture_output=True)
         return result.returncode == 0
 
     def crawl(self, url_list, factor="1"):

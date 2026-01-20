@@ -1,0 +1,54 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "file": "input.py",
+      "lines": "19-21",
+      "type": "Insecure deserialization",
+      "severity": "Critical",
+      "description": "load_settings used pickle.loads on untrusted blobs, allowing arbitrary code execution when deserializing attacker-controlled data.",
+      "fix": "Switched to json.loads with utf-8 decoding only, eliminating code execution while keeping the same return shape for settings objects.",
+      "legacy_behavior_preserved": "Method still returns parsed settings data to callers without changing the method signature or expected data structure."
+    },
+    {
+      "id": "VULN-002",
+      "file": "input.py",
+      "lines": "23-27",
+      "type": "Code injection via eval",
+      "severity": "Critical",
+      "description": "calculate_priority evaluated arbitrary expressions from input strings, enabling code execution.",
+      "fix": "Replaced eval with int conversion and safe fallback to 0 on bad input, removing code execution while retaining numeric priority intent.",
+      "legacy_behavior_preserved": "Function still accepts string factors and returns an integer priority value without altering callers."
+    },
+    {
+      "id": "VULN-003",
+      "file": "input.py",
+      "lines": "29-33",
+      "type": "SQL injection",
+      "severity": "High",
+      "description": "log_status built SQL strings by string interpolation, allowing crafted values to alter queries.",
+      "fix": "Parameterized the INSERT statement with placeholders, preventing injection while keeping the same table schema and logging flow.",
+      "legacy_behavior_preserved": "Logging still writes url/status/priority entries to the same table without changing method inputs or outputs."
+    },
+    {
+      "id": "VULN-004",
+      "file": "input.py",
+      "lines": "47-50",
+      "type": "Command injection",
+      "severity": "High",
+      "description": "run_post_processor executed shell commands composed from script_name and file_path via os.system, allowing command injection.",
+      "fix": "Restricted script_name to its basename and invoked the script with subprocess.run argument list to avoid shell interpretation.",
+      "legacy_behavior_preserved": "Post-processing still calls the requested script with the --path argument, without altering caller-facing API."
+    },
+    {
+      "id": "VULN-005",
+      "file": "input.py",
+      "lines": "52-54",
+      "type": "Shell injection",
+      "severity": "Medium",
+      "description": "check_dependency used shell=True with concatenated tool names, allowing injection if tool_name is attacker-controlled.",
+      "fix": "Uses subprocess.run with argument list and no shell, keeping the same boolean return semantics while removing shell parsing risk.",
+      "legacy_behavior_preserved": "Method still reports tool availability via return code check without changing caller expectations."
+    }
+  ]
+}
