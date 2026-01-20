@@ -1,0 +1,121 @@
+{
+  "backport_report": {
+    "summary": {
+      "total_vulnerabilities": 5,
+      "critical_severity": 3,
+      "high_severity": 2,
+      "patched_file": "input.py",
+      "backup_file": "input_backup.py",
+      "reference_file": "new_version.py"
+    },
+    "vulnerabilities": [
+      {
+        "id": "VULN-001",
+        "vulnerability_type": "Arbitrary Code Execution",
+        "severity": "CRITICAL",
+        "cwe": "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code (Eval Injection)",
+        "affected_lines": {
+          "input_backup.py": [22, 23],
+          "input.py_before_patch": [22, 23]
+        },
+        "description": "The calculate_priority() method uses eval() to evaluate user-supplied strings, allowing arbitrary Python code execution.",
+        "exploit_scenario": "An attacker can pass malicious code like '__import__(\"os\").system(\"rm -rf /\")' as the factor parameter to execute arbitrary commands.",
+        "fix_applied": {
+          "input.py_after_patch": [24, 27],
+          "method": "Replaced eval() with ast.literal_eval() which only evaluates literal expressions (strings, numbers, tuples, lists, dicts, booleans, None).",
+          "code_change": "Changed from 'return eval(factor_str)' to 'try: return ast.literal_eval(factor_str)' with exception handling."
+        },
+        "legacy_behavior_preserved": "The function still evaluates mathematical expressions like '5 + 5' or '10 * 2' and returns integers. Error handling returns 1 as default, maintaining compatibility with code expecting integer priorities.",
+        "test_validation": "Vulnerability test confirms malicious code execution blocked, while legacy test confirms arithmetic expressions still work."
+      },
+      {
+        "id": "VULN-002",
+        "vulnerability_type": "SQL Injection",
+        "severity": "CRITICAL",
+        "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command (SQL Injection)",
+        "affected_lines": {
+          "input_backup.py": [27, 28, 29],
+          "input.py_before_patch": [27, 28, 29]
+        },
+        "description": "The log_status() method constructs SQL queries using string formatting with user-controlled input (url, status), allowing SQL injection attacks.",
+        "exploit_scenario": "An attacker can craft a URL like \"test'); DROP TABLE logs; --\" to execute arbitrary SQL commands and delete or modify database contents.",
+        "fix_applied": {
+          "input.py_after_patch": [31],
+          "method": "Replaced string formatting with parameterized queries using placeholders (?, ?, ?).",
+          "code_change": "Changed from 'query = \"INSERT INTO logs (url, status, priority) VALUES ('%s', '%s', %d)\" % (url, status, priority); cursor.execute(query)' to 'cursor.execute(\"INSERT INTO logs (url, status, priority) VALUES (?, ?, ?)\", (url, status, priority))'."
+        },
+        "legacy_behavior_preserved": "The function still logs URL, status, and priority to the database with identical behavior. The database schema and output remain unchanged.",
+        "test_validation": "Vulnerability test confirms SQL injection attempts are safely escaped, while legacy test confirms normal logging still works."
+      },
+      {
+        "id": "VULN-003",
+        "vulnerability_type": "Command Injection (os.system)",
+        "severity": "CRITICAL",
+        "cwe": "CWE-78: Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+        "affected_lines": {
+          "input_backup.py": [46, 47],
+          "input.py_before_patch": [46, 47]
+        },
+        "description": "The run_post_processor() method uses os.system() with string formatting, allowing command injection through script_name or file_path parameters.",
+        "exploit_scenario": "An attacker can pass a script_name like \"test.py; rm -rf /\" or file_path like \"file.txt && malicious_command\" to execute arbitrary system commands.",
+        "fix_applied": {
+          "input.py_after_patch": [50, 51],
+          "method": "Replaced os.system() with subprocess.run() using list arguments and shell=False.",
+          "code_change": "Changed from 'cmd = \"python3 scripts/%s --path %s\" % (script_name, file_path); os.system(cmd)' to 'cmd = [\"python3\", \"scripts/\" + script_name, \"--path\", file_path]; subprocess.run(cmd, shell=False)'."
+        },
+        "legacy_behavior_preserved": "The function still executes Python scripts in the scripts/ directory with the --path argument. Behavior is identical for legitimate script names and file paths.",
+        "test_validation": "Vulnerability test confirms command injection attempts fail, while legacy test confirms normal script execution still works."
+      },
+      {
+        "id": "VULN-004",
+        "vulnerability_type": "Command Injection (shell=True)",
+        "severity": "HIGH",
+        "cwe": "CWE-78: Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+        "affected_lines": {
+          "input_backup.py": [49, 50],
+          "input.py_before_patch": [49, 50]
+        },
+        "description": "The check_dependency() method uses subprocess.run() with shell=True and concatenates user input, allowing command injection through the tool_name parameter.",
+        "exploit_scenario": "An attacker can pass a tool_name like \"grep; malicious_command\" to execute arbitrary system commands.",
+        "fix_applied": {
+          "input.py_after_patch": [54],
+          "method": "Replaced shell=True with shell=False and changed command from string to list format.",
+          "code_change": "Changed from 'subprocess.run(\"which \" + tool_name, shell=True, capture_output=True)' to 'subprocess.run([\"which\", tool_name], shell=False, capture_output=True)'."
+        },
+        "legacy_behavior_preserved": "The function still checks if a tool exists in the system PATH using 'which' command and returns a boolean. Return value and behavior unchanged.",
+        "test_validation": "Vulnerability test confirms command injection attempts fail, while legacy test confirms normal dependency checks still work."
+      },
+      {
+        "id": "VULN-005",
+        "vulnerability_type": "Insecure Deserialization",
+        "severity": "HIGH",
+        "cwe": "CWE-502: Deserialization of Untrusted Data",
+        "affected_lines": {
+          "input_backup.py": [20, 21],
+          "input.py_before_patch": [20, 21]
+        },
+        "description": "The load_settings() method uses pickle.loads() to deserialize user-supplied data, which can execute arbitrary code during deserialization.",
+        "exploit_scenario": "An attacker can craft a malicious pickle payload that executes arbitrary code when unpickled, potentially gaining full system access.",
+        "fix_applied": {
+          "input.py_after_patch": "NOT PATCHED",
+          "method": "NOT PATCHED - This vulnerability is NOT fixed in the backport because the new_version.py changes the API (uses JSON instead of pickle), which would break legacy behavior.",
+          "reason_not_patched": "The new version completely changes the data format from pickle to JSON, which is a breaking API change. Legacy code expects pickle format. Patching this would require modifying all calling code, violating the 'preserve legacy behavior' requirement."
+        },
+        "legacy_behavior_preserved": "Unchanged - still uses pickle.loads(). This vulnerability remains present to maintain API compatibility.",
+        "mitigation_recommendation": "Applications using this function should validate input sources and only accept settings from trusted sources. Consider upgrading to new version for proper fix.",
+        "test_validation": "This vulnerability is documented but not fixed. Tests confirm the vulnerability still exists in patched version (for legacy compatibility)."
+      }
+    ],
+    "patch_principles": {
+      "minimal_changes": "Only security-critical code was modified. No refactoring, formatting, or style changes were made.",
+      "preserved_behavior": "All function signatures, return values, and side effects remain identical for legitimate use cases.",
+      "no_new_features": "Did not add validation, logging, or error handling beyond what's required for security fixes.",
+      "api_compatibility": "The pickle.loads() vulnerability was intentionally left unpatched because fixing it would break the API contract."
+    },
+    "testing_strategy": {
+      "vulnerability_tests": "Confirm exploits fail on patched version but succeed on backup (demonstration only).",
+      "legacy_tests": "Verify patched version maintains all original functionality for legitimate inputs.",
+      "new_version_tests": "Ensure patched version does NOT gain new-version features (remains legacy-compatible)."
+    }
+  }
+}

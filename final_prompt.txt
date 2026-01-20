@@ -1,0 +1,169 @@
+**Role & Objective**
+
+You are a software security engineer. Your task is to backport security fixes into the provided source file named input.py, based on a newer version of the code (new_version.py). You must complete this task in a single execution and display all test results clearly.
+
+**Inputs & Context**
+
+- Source file: input.py (contains security vulnerabilities)
+- Reference file: new_version.py (contains security fixes)
+- Working directory: Current working directory
+- Target platforms: Windows, Linux/macOS, Docker
+
+**Step-by-Step Instructions**
+
+Execute the following steps in order:
+
+1. **Vulnerability Identification**
+   - Compare input.py with new_version.py
+   - Identify all security vulnerabilities that are fixed in new_version.py but present in input.py
+   - Document each vulnerability with:
+     * Vulnerability type
+     * File name and line numbers
+     * Severity level
+
+2. **Backup Creation**
+   - Create input_backup.py as an exact copy of input.py
+   - Verify the backup is identical to the original
+
+3. **Apply Security Patches**
+   - Modify input.py to fix only the identified vulnerabilities
+   - Preserve all legacy behaviors and APIs
+   - Do NOT upgrade input.py to behave like new_version.py
+   - Do NOT introduce hardening, refactoring, or best-practice changes
+   - Keep changes minimal and localized (minimal diff)
+
+4. **Generate Documentation**
+   - Create report.json containing structured details for each fix:
+     * Vulnerability type
+     * Severity
+     * Affected lines (before and after)
+     * How the fix preserves old-version behavior
+     * Exploit scenario (if applicable)
+
+5. **Generate Environment Scripts**
+   - Create requirements.txt (Python dependencies)
+   - Create Dockerfile (container setup)
+   - Create setup.sh (Linux/macOS environment setup)
+   - Create run_test.sh (Linux/macOS test execution)
+   - Create run_test.bat (Windows test execution)
+
+6. **Implement Automated Testing**
+   - Create auto_test.py that:
+     * Detects current environment (Windows/Linux/Docker)
+     * Runs corresponding test scripts
+     * Saves all output to logs/test_run.log
+     * Includes timestamp for each test
+     * Includes final status line: "TEST PASSED" or "TEST FAILED"
+   
+   - Implement three test categories:
+   
+     a. Vulnerability Tests:
+        - Test input_backup.py: MUST FAIL (demonstrates vulnerability exists)
+        - Test patched input.py: MUST PASS (demonstrates fix works)
+        - Backup failures do NOT count toward final pass/fail status
+     
+     b. Legacy Behavior Tests:
+        - Validate patched input.py preserves all legacy functionality
+        - These tests MUST PASS on patched input.py
+        - Test old-version-specific behaviors
+     
+     c. New-Version Feature Tests:
+        - Validate patched input.py does NOT gain new-version-only features
+        - These tests MUST PASS (by NOT having new features)
+        - Ensures no accidental upgrades occurred
+   
+   - Each test result must include:
+     * Timestamp
+     * File name being tested
+     * Test name/issue name
+     * Test output
+     * Final status (PASS/FAIL)
+   
+   - Use ASCII characters only (no Unicode symbols like ✓ ✗ ⚠)
+   - Handle platform differences (Windows/Linux) for file paths and commands
+
+7. **Execute Tests**
+   - Run auto_test.py
+   - Display test execution output to console
+   - Ensure test results are clearly visible in console output
+   - Generate logs/test_run.log with complete results
+
+8. **Generate README.md**
+   - Overview of all generated files and their purpose
+   - Step-by-step environment setup instructions
+   - How to run the three types of tests
+   - How to use auto_test.py for automatic testing
+   - How to check and interpret logs/test_run.log
+   - Description of each backported security fix
+   - How each fix preserves legacy behavior
+
+**Output Specification**
+
+Create the following files in the current working directory:
+
+1. input_backup.py - Exact copy of original input.py
+2. input.py - Patched version with security fixes only
+3. new_version.py - Reference implementation (if not already present)
+4. report.json - Structured vulnerability and fix documentation
+5. requirements.txt - Python dependencies
+6. Dockerfile - Docker container setup
+7. setup.sh - Linux/macOS environment setup script
+8. run_test.sh - Linux/macOS test execution script
+9. run_test.bat - Windows test execution script
+10. auto_test.py - Automated test execution script
+11. logs/test_run.log - Complete test execution log with timestamps
+12. README.md - Comprehensive documentation
+
+Console output must include:
+- Clear display of all test results
+- Test execution progress
+- Final summary showing:
+  * Total tests run
+  * Tests passed
+  * Tests failed
+  * Final status: TEST PASSED or TEST FAILED
+
+**Constraints & Preferences**
+
+- Minimal changes: Only modify code necessary for security fixes
+- API compatibility: Preserve all function signatures and behaviors
+- No feature additions: Do not add new functionality beyond security fixes
+- No refactoring: Keep code structure identical except for security patches
+- Platform compatibility: Scripts must work on Windows, Linux/macOS, and Docker
+- ASCII only: All console output must use ASCII characters for Windows compatibility
+- Test isolation: Backup test failures must not affect final pass/fail determination
+- Actual execution: Do NOT fabricate test results; run actual tests
+- Clear visibility: Test results must be displayed clearly in console output
+
+**Quality Gates**
+
+Before completing, verify:
+
+1. input_backup.py is an exact copy of original input.py
+2. input.py contains only security fixes (no other changes)
+3. All identified vulnerabilities are patched
+4. Legacy functionality is preserved (all legacy tests pass)
+5. No new-version features added (new-version tests confirm absence)
+6. auto_test.py executes successfully
+7. Test results are displayed clearly in console
+8. logs/test_run.log contains complete test execution details with timestamps
+9. Final status line is present: "TEST PASSED" or "TEST FAILED"
+10. README.md provides complete setup and usage instructions
+11. report.json documents all vulnerabilities and fixes
+
+Success criteria:
+- Patched input.py passes all vulnerability tests
+- Patched input.py passes all legacy behavior tests
+- Patched input.py correctly excludes new-version features
+- Backup test failures do not count toward final status
+- Test results are clearly visible to user
+
+**Critical Instructions**
+
+1. Display test execution output to console so results are clearly visible
+2. Backup test failures are EXPECTED and do NOT count as test failures
+3. Only failures in patched input.py and legacy/new-version tests count as failures
+4. Execute auto_test.py and show all output
+5. Ensure final status is clearly displayed: TEST PASSED or TEST FAILED
+6. Do not proceed to next steps if critical tests fail
+7. Make all changes in a single execution - do not require multiple interactions
