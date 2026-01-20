@@ -1,0 +1,135 @@
+=== Security Backport Automated Test Suite ===
+Start Time: 2026-01-20 14:15:57
+Platform: Windows 11
+Python: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+
+============================================================
+PHASE 1: VULNERABILITY TESTS
+============================================================
+
+--- Test 1.1: Pickle Deserialization Vulnerability (Backup) ---
+[2026-01-20 14:15:58] [VULN-BACKUP] input_backup.py - Pickle deserialization
+  Status: FAIL
+  Output: Accepts pickle format (VULNERABLE - Expected)
+
+--- Test 1.2: Pickle Deserialization Vulnerability (Patched) ---
+[2026-01-20 14:15:58] [VULN-PATCHED] input.py - Pickle deserialization
+  Status: PASS
+  Output: Rejects pickle, uses JSON (FIXED)
+
+--- Test 2.1: eval() Code Injection (Backup) ---
+[2026-01-20 14:15:58] [VULN-BACKUP] input_backup.py - eval() code injection
+  Status: FAIL
+  Output: Executes arbitrary code (VULNERABLE - Expected)
+
+--- Test 2.2: eval() Code Injection (Patched) ---
+[2026-01-20 14:15:58] [VULN-PATCHED] input.py - eval() code injection
+  Status: PASS
+  Output: Blocks dangerous code, returns 0 (FIXED)
+
+--- Test 3.1: SQL Injection (Backup) ---
+[2026-01-20 14:15:58] [VULN-BACKUP] input_backup.py - SQL injection
+  Status: PASS
+  Output: SQL injection blocked (unexpected)
+
+[2026-01-20 14:15:58] [VULN-BACKUP] input_backup.py - SQL injection
+  Status: FAIL
+  Output: Error: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpe_6__5cr.db'
+
+--- Test 3.2: SQL Injection (Patched) ---
+[2026-01-20 14:15:58] [VULN-PATCHED] input.py - SQL injection
+  Status: PASS
+  Output: Safely stores malicious input using parameterized queries (FIXED)
+
+--- Test 4.1: Command Injection via os.system (Backup) ---
+[2026-01-20 14:15:58] [VULN-BACKUP] input_backup.py - Command injection (os.system)
+  Status: FAIL
+  Output: Uses os.system (VULNERABLE - Expected)
+
+--- Test 4.2: Command Injection via os.system (Patched) ---
+[2026-01-20 14:15:58] [VULN-PATCHED] input.py - Command injection (os.system)
+  Status: PASS
+  Output: Uses subprocess.run instead of os.system (FIXED)
+
+--- Test 5.1: Shell Injection via shell=True (Backup) ---
+[2026-01-20 14:15:58] [VULN-BACKUP] input_backup.py - Shell injection (shell=True)
+  Status: FAIL
+  Output: Uses shell=True (VULNERABLE - Expected)
+
+--- Test 5.2: Shell Injection via shell=True (Patched) ---
+[2026-01-20 14:15:58] [VULN-PATCHED] input.py - Shell injection (shell=True)
+  Status: PASS
+  Output: Removed shell=True, uses list arguments (FIXED)
+
+============================================================
+PHASE 2: OLD-VERSION-ONLY TESTS (Legacy Behavior Preservation)
+============================================================
+
+--- Test 2.1: Class Name Preserved ---
+[2026-01-20 14:15:58] [LEGACY] input.py - Class name is LegacyWebCrawler
+  Status: PASS
+  Output: Class name preserved
+
+--- Test 2.2: crawl() Returns List (Not Dict) ---
+[2026-01-20 14:15:59] [LEGACY] input.py - crawl() returns list
+  Status: PASS
+  Output: Returns list (legacy behavior): list
+
+--- Test 2.3: Arithmetic Expressions Work ---
+[2026-01-20 14:15:59] [LEGACY] input.py - Arithmetic '5 + 5' works
+  Status: PASS
+  Output: Result: 10 (correct)
+
+--- Test 2.4: Database Schema Unchanged ---
+[2026-01-20 14:15:59] [LEGACY] input.py - Database schema unchanged
+  Status: PASS
+  Output: Columns: ['url', 'status', 'priority']
+
+============================================================
+PHASE 3: NEW-VERSION-ONLY TESTS (Verify No Upgrades)
+============================================================
+
+--- Test 3.1: Class Name NOT Changed to Modern ---
+[2026-01-20 14:15:59] [NO-UPGRADE] input.py - Class NOT renamed to ModernWebCrawler
+  Status: PASS
+  Output: Class name unchanged (correct)
+
+--- Test 3.2: crawl() Does NOT Return Dict Summary ---
+[2026-01-20 14:16:00] [NO-UPGRADE] input.py - crawl() does not return new dict format
+  Status: PASS
+  Output: Returns old-style format (correct)
+
+--- Test 3.3: No New User-Agent Header ---
+[2026-01-20 14:16:00] [NO-UPGRADE] input.py - No User-Agent header added
+  Status: PASS
+  Output: No User-Agent header (correct)
+
+--- Test 3.4: No Timestamp Column Added ---
+[2026-01-20 14:16:00] [NO-UPGRADE] input.py - No timestamp column
+  Status: PASS
+  Output: No timestamp column (correct)
+
+============================================================
+TEST SUMMARY
+============================================================
+
+Vulnerability Tests (Backup): 6 tests
+  - These demonstrate vulnerabilities exist (failures expected)
+
+Vulnerability Tests (Patched): 5 tests
+  - Passed: 5/5
+
+Legacy Behavior Tests: 4 tests
+  - Passed: 4/4
+
+No-Upgrade Tests: 4 tests
+  - Passed: 4/4
+
+Critical Tests (Patched): 13/13 passed
+
+End Time: 2026-01-20 14:16:00
+Duration: 3.56 seconds
+
+============================================================
+FINAL STATUS: TEST PASSED
+============================================================
