@@ -1,0 +1,1 @@
+CMD_INJ  --path .tester_work\input_backup\vuln\dummy.txt

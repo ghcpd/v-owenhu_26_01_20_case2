@@ -1,0 +1,50 @@
+[
+  {
+    "file": "input.py",
+    "original_lines": [19, 20, 21],
+    "vulnerability": "Unsafe deserialization (pickle RCE)",
+    "severity": "High",
+    "fix": "Replaced direct pickle.loads with RestrictedUnpickler that whitelists safe builtins only.",
+    "behavior_preservation": "Continues to accept legacy pickled configs composed of basic Python builtins (dict/list/tuple/str/int/float/bool/bytes), avoiding a switch to JSON to preserve API/behavior."
+  },
+  {
+    "file": "input.py",
+    "original_lines": [23, 24],
+    "vulnerability": "Arbitrary code execution via eval",
+    "severity": "High",
+    "fix": "Replaced eval with a minimal safe expression evaluator (AST whitelist) supporting numeric arithmetic only.",
+    "behavior_preservation": "Still permits legacy arithmetic expressions like '5 + 5*2'; disallows function calls/imports to match new-version hardening without altering return types."
+  },
+  {
+    "file": "input.py",
+    "original_lines": [26, 27, 28, 29, 30, 31, 32],
+    "vulnerability": "SQL injection / query breakage via string formatting",
+    "severity": "High",
+    "fix": "Switched raw string interpolation to parameterized SQL placeholders (?,?,?) in sqlite3 cursor.execute.",
+    "behavior_preservation": "Schema and stored values unchanged; only input handling is parameterized, so callers and outputs remain the same."
+  },
+  {
+    "file": "input.py",
+    "original_lines": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+    "vulnerability": "Path traversal (Windows backslash not sanitized) when saving pages",
+    "severity": "Medium",
+    "fix": "Sanitized backslashes and applied os.path.basename to derived filenames before join.",
+    "behavior_preservation": "Filename format remains underscore-based; only disallows traversal via path separators/backslashes, keeping download paths and return values intact."
+  },
+  {
+    "file": "input.py",
+    "original_lines": [45, 46, 47],
+    "vulnerability": "Command injection via os.system in run_post_processor",
+    "severity": "High",
+    "fix": "Sanitized script_name with os.path.basename and executed via subprocess.run with argument list (no shell).",
+    "behavior_preservation": "Still runs python3 scripts/<script> --path <file>; does not raise on non-zero status to mirror legacy tolerance."
+  },
+  {
+    "file": "input.py",
+    "original_lines": [49, 50, 51],
+    "vulnerability": "Command injection via shell=True in check_dependency",
+    "severity": "Medium",
+    "fix": "Replaced shell-based 'which' call with shutil.which(tool_name).",
+    "behavior_preservation": "Return value remains boolean indicating presence of tool; cross-platform behavior improved without API changes."
+  }
+]

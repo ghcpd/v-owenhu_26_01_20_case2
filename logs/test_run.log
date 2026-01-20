@@ -1,0 +1,31 @@
+2026-01-20T06:47:29Z START env=windows cmd=cmd /c D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\run_test.bat
+2026-01-20T06:47:29Z Using PYTHON_BIN=C:\Python314\python.exe
+2026-01-20T06:47:30Z D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\tests\run_tests.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-01-20T06:47:30Z   return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+2026-01-20T06:47:30Z Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+2026-01-20T06:47:30Z 2026-01-20T06:47:30Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input_backup.py | vuln | insecure_pickle | outcome=True | passed=False
+2026-01-20T06:47:30Z 2026-01-20T06:47:30Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input_backup.py | vuln | eval_injection | outcome=True | passed=False
+2026-01-20T06:47:30Z 2026-01-20T06:47:30Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input_backup.py | vuln | sql_injection_breaks_query | outcome=True | passed=False
+2026-01-20T06:47:30Z 2026-01-20T06:47:30Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input_backup.py | vuln | run_post_processor_injection | outcome=True | passed=False
+2026-01-20T06:47:30Z 2026-01-20T06:47:30Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input_backup.py | vuln | check_dependency_injection | outcome=True | passed=False
+2026-01-20T06:47:30Z 2026-01-20T06:47:30Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input_backup.py | vuln | save_page_traversal | outcome=False | passed=True
+2026-01-20T06:47:31Z D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\tests\run_tests.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-01-20T06:47:31Z   return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+2026-01-20T06:47:31Z Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+2026-01-20T06:47:31Z 2026-01-20T06:47:31Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | vuln | insecure_pickle | outcome=False | passed=True
+2026-01-20T06:47:31Z 2026-01-20T06:47:31Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | vuln | eval_injection | outcome=False | passed=True
+2026-01-20T06:47:31Z 2026-01-20T06:47:31Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | vuln | sql_injection_breaks_query | outcome=False | passed=True
+2026-01-20T06:47:31Z 2026-01-20T06:47:31Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | vuln | run_post_processor_injection | outcome=False | passed=True
+2026-01-20T06:47:31Z 2026-01-20T06:47:31Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | vuln | check_dependency_injection | outcome=False | passed=True
+2026-01-20T06:47:31Z 2026-01-20T06:47:31Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | vuln | save_page_traversal | outcome=False | passed=True
+2026-01-20T06:47:32Z D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\tests\run_tests.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-01-20T06:47:32Z   return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+2026-01-20T06:47:32Z 2026-01-20T06:47:32Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | legacy | arithmetic_expression | outcome=True | passed=True
+2026-01-20T06:47:32Z 2026-01-20T06:47:32Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | legacy | pickle_support | outcome=True | passed=True
+2026-01-20T06:47:32Z 2026-01-20T06:47:32Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | legacy | crawl_returns_list | outcome=True | passed=True
+2026-01-20T06:47:32Z D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\tests\run_tests.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-01-20T06:47:32Z   return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+2026-01-20T06:47:32Z 2026-01-20T06:47:32Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | newversion | json_load_required | outcome=False | passed=False
+2026-01-20T06:47:32Z 2026-01-20T06:47:32Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | newversion | crawl_returns_dict | outcome=False | passed=False
+2026-01-20T06:47:32Z 2026-01-20T06:47:32Z | D:\Bug Bash\API\case_26_01_20\oswe-large-m5a1s120-low\v-owenhu_26_01_20_case2\input.py | newversion | logs_table_has_timestamp | outcome=False | passed=False
+2026-01-20T06:47:32Z TEST PASSED
