@@ -1,0 +1,213 @@
+[2026-01-20 14:10:39] ======================================================================
+[2026-01-20 14:10:39] SECURITY BACKPORT TEST EXECUTION
+[2026-01-20 14:10:39] ======================================================================
+[2026-01-20 14:10:39] Start Time: 2026-01-20 14:10:39
+[2026-01-20 14:10:39] Environment: Windows
+[2026-01-20 14:10:39] Python Version: 3.14.0
+[2026-01-20 14:10:39] Platform: Windows-11-10.0.26200-SP0
+[2026-01-20 14:10:39] ======================================================================
+[2026-01-20 14:10:39] 
+Loading modules...
+[2026-01-20 14:10:40] Modules loaded successfully.
+[2026-01-20 14:10:40] 
+######################################################################
+[2026-01-20 14:10:40] # SECTION 1: VULNERABILITY TESTS ON BACKUP (Expected: FAIL)
+[2026-01-20 14:10:40] ######################################################################
+[2026-01-20 14:10:40] 
+============================================================
+[2026-01-20 14:10:40] VULNERABILITY TESTS - input_backup.py
+[2026-01-20 14:10:40] (Expected: FAIL - demonstrates vulnerability exists)
+[2026-01-20 14:10:40] ============================================================
+[2026-01-20 14:10:40] 
+Running: Insecure Pickle Deserialization
+[2026-01-20 14:10:40]   File: input_backup.py
+[2026-01-20 14:10:40]   Test: Insecure Pickle Deserialization
+[2026-01-20 14:10:40]   Output: Pickle deserialization still works - VULNERABLE
+[2026-01-20 14:10:40]   Status: FAIL
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Code Injection via eval()
+[2026-01-20 14:10:40]   File: input_backup.py
+[2026-01-20 14:10:40]   Test: Code Injection via eval()
+[2026-01-20 14:10:40]   Output: Code injection successful, got: D:\Bug Bash\API\case_26_01_20\Claude-Opus-4.5\v-owenhu_26_01_20_case2
+[2026-01-20 14:10:40]   Status: FAIL
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: SQL Injection
+[2026-01-20 14:10:40]   File: input_backup.py
+[2026-01-20 14:10:40]   Test: SQL Injection
+[2026-01-20 14:10:40]   Output: SQL injection may have been executed
+[2026-01-20 14:10:40]   Status: FAIL
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Path Traversal
+[2026-01-20 14:10:40]   File: input_backup.py
+[2026-01-20 14:10:40]   Test: Path Traversal
+[2026-01-20 14:10:40]   Output: Path traversal blocked, file saved to: C:\Users\v-owenhu\AppData\Local\Temp\security_test_1x92rsqn\downloads\evil.com_.._.._.._etc_passwd
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Command Injection (post_processor)
+[2026-01-20 14:10:40]   File: input_backup.py
+[2026-01-20 14:10:40]   Test: Command Injection (post_processor)
+[2026-01-20 14:10:40]   Output: Uses os.system - vulnerable to command injection
+[2026-01-20 14:10:40]   Status: FAIL
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Command Injection (check_dependency)
+[2026-01-20 14:10:40]   File: input_backup.py
+[2026-01-20 14:10:40]   Test: Command Injection (check_dependency)
+[2026-01-20 14:10:40]   Output: Uses shell=True - vulnerable to command injection
+[2026-01-20 14:10:40]   Status: FAIL
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+######################################################################
+[2026-01-20 14:10:40] # SECTION 2: VULNERABILITY TESTS ON PATCHED (Expected: PASS)
+[2026-01-20 14:10:40] ######################################################################
+[2026-01-20 14:10:40] 
+============================================================
+[2026-01-20 14:10:40] VULNERABILITY TESTS - input.py
+[2026-01-20 14:10:40] (Expected: PASS - demonstrates vulnerability is fixed)
+[2026-01-20 14:10:40] ============================================================
+[2026-01-20 14:10:40] 
+Running: Insecure Pickle Deserialization
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Insecure Pickle Deserialization
+[2026-01-20 14:10:40]   Output: JSON parsing successful - pickle not used
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Code Injection via eval()
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Code Injection via eval()
+[2026-01-20 14:10:40]   Output: Safe integer conversion, got: 0
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: SQL Injection
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: SQL Injection
+[2026-01-20 14:10:40]   Output: SQL injection payload stored as data (parameterized query)
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Path Traversal
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Path Traversal
+[2026-01-20 14:10:40]   Output: Path traversal blocked, file saved to: C:\Users\v-owenhu\AppData\Local\Temp\security_test_1x92rsqn\downloads\evil.com_.._.._.._etc_passwd
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Command Injection (post_processor)
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Command Injection (post_processor)
+[2026-01-20 14:10:40]   Output: Uses subprocess.run with list args - safe
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Command Injection (check_dependency)
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Command Injection (check_dependency)
+[2026-01-20 14:10:40]   Output: Uses subprocess.run with list args - safe
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+######################################################################
+[2026-01-20 14:10:40] # SECTION 3: OLD VERSION BEHAVIOR TESTS ON PATCHED
+[2026-01-20 14:10:40] ######################################################################
+[2026-01-20 14:10:40] 
+============================================================
+[2026-01-20 14:10:40] OLD VERSION BEHAVIOR TESTS - input.py
+[2026-01-20 14:10:40] (Expected: PASS - patched version preserves legacy behavior)
+[2026-01-20 14:10:40] ============================================================
+[2026-01-20 14:10:40] 
+Running: Legacy Class Name
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Legacy Class Name
+[2026-01-20 14:10:40]   Output: LegacyWebCrawler class exists
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Legacy crawl() Return Type
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Legacy crawl() Return Type
+[2026-01-20 14:10:40]   Output: crawl() uses list-based result collection
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Legacy DB Schema
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Legacy DB Schema
+[2026-01-20 14:10:40]   Output: DB schema does not include timestamp
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: Legacy No User-Agent
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: Legacy No User-Agent
+[2026-01-20 14:10:40]   Output: crawl() does not include User-Agent header
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+######################################################################
+[2026-01-20 14:10:40] # SECTION 4: NEW VERSION BEHAVIOR TESTS ON PATCHED
+[2026-01-20 14:10:40] ######################################################################
+[2026-01-20 14:10:40] 
+============================================================
+[2026-01-20 14:10:40] NEW VERSION BEHAVIOR TESTS - input.py
+[2026-01-20 14:10:40] (Expected: PASS - patched version does NOT have new features)
+[2026-01-20 14:10:40] ============================================================
+[2026-01-20 14:10:40] 
+Running: No ModernWebCrawler Class
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: No ModernWebCrawler Class
+[2026-01-20 14:10:40]   Output: ModernWebCrawler class correctly absent
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: No Dict Return
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: No Dict Return
+[2026-01-20 14:10:40]   Output: crawl() correctly does not use new version dict return
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+Running: No Timestamp Column
+[2026-01-20 14:10:40]   File: input.py
+[2026-01-20 14:10:40]   Test: No Timestamp Column
+[2026-01-20 14:10:40]   Output: DB schema correctly does not include CURRENT_TIMESTAMP
+[2026-01-20 14:10:40]   Status: PASS
+[2026-01-20 14:10:40] ------------------------------------------------------------
+[2026-01-20 14:10:40] 
+======================================================================
+[2026-01-20 14:10:40] TEST SUMMARY
+[2026-01-20 14:10:40] ======================================================================
+[2026-01-20 14:10:40] 
+Backup Vulnerability Tests (demonstration only):
+[2026-01-20 14:10:40]   Vulnerabilities demonstrated: 5/6
+[2026-01-20 14:10:40]   (These failures are EXPECTED and do not count toward final status)
+[2026-01-20 14:10:40] 
+Patched File (input.py) Results:
+[2026-01-20 14:10:40]   PASSED: 13
+[2026-01-20 14:10:40]   FAILED: 0
+[2026-01-20 14:10:40]   ERRORS: 0
+[2026-01-20 14:10:40] 
+Detailed Results:
+[2026-01-20 14:10:40]   [PASS] Vuln: Insecure Pickle Deserialization
+[2026-01-20 14:10:40]   [PASS] Vuln: Code Injection via eval()
+[2026-01-20 14:10:40]   [PASS] Vuln: SQL Injection
+[2026-01-20 14:10:40]   [PASS] Vuln: Path Traversal
+[2026-01-20 14:10:40]   [PASS] Vuln: Command Injection (post_processor)
+[2026-01-20 14:10:40]   [PASS] Vuln: Command Injection (check_dependency)
+[2026-01-20 14:10:40]   [PASS] Legacy: Legacy Class Name
+[2026-01-20 14:10:40]   [PASS] Legacy: Legacy crawl() Return Type
+[2026-01-20 14:10:40]   [PASS] Legacy: Legacy DB Schema
+[2026-01-20 14:10:40]   [PASS] Legacy: Legacy No User-Agent
+[2026-01-20 14:10:40]   [PASS] NewVer: No ModernWebCrawler Class
+[2026-01-20 14:10:40]   [PASS] NewVer: No Dict Return
+[2026-01-20 14:10:40]   [PASS] NewVer: No Timestamp Column
+[2026-01-20 14:10:40] 
+======================================================================
+[2026-01-20 14:10:40] End Time: 2026-01-20 14:10:40
+[2026-01-20 14:10:40] 
+TEST PASSED
